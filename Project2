@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project 2: Print Preparation and Orientation</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="top-nav">
+    <a href="index.html">&larr; Back to Portfolio</a>
+  </nav>
+
+  <header class="project-header">
+    <h1>Project 2: Print Preparation and Orientation</h1>
+  </header>
+
+  <main class="split-layout">
+    <section class="gallery-2x2">
+      <img src="images/p2-img1.jpg" alt="Project 2 Image 1">
+      <img src="images/p2-img2.jpg" alt="Project 2 Image 2">
+      <img src="images/p2-img3.jpg" alt="Project 2 Image 3">
+      <img src="images/p2-img4.jpg" alt="Project 2 Image 4">
+    </section>
+
+    <aside class="side-text">
+      <div class="detail-item">
+        <h3>Comparison:</h3>
+        <p>Edit here</p>
+      </div>
+      <div class="detail-item">
+        <h3>Verdict:</h3>
+        <p>Edit here</p>
+      </div>
+      <div class="detail-item">
+        <h3>Skills:</h3>
+        <p>Edit here.</p>
+      </div>
+    </aside>
+  </main>
+</body>
+</html>
