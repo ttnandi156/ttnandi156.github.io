@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project 1: Lattice Design and Optimization</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="top-nav">
+    <a href="index.html">&larr; Back to Portfolio</a>
+  </nav>
+
+  <header class="project-header">
+    <h1>Project 1: Lattice Design and Optimization</h1>
+  </header>
+
+  <main>
+    <section class="gallery-5">
+      <img src="images/p1-img1.jpg" alt="Project 1 Image 1">
+      <img src="images/p1-img2.jpg" alt="Project 1 Image 2">
+      <img src="images/p1-img3.jpg" alt="Project 1 Image 3">
+      <img src="images/p1-img4.jpg" alt="Project 1 Image 4">
+      <img src="images/p1-img5.jpg" alt="Project 1 Image 5">
+    </section>
+
+    <section class="project-details">
+      <div class="detail-item">
+        <h3>Purpose:</h3>
+        <p>Edit here</p>
+      </div>
+      <div class="detail-item">
+        <h3>Methods:</h3>
+        <p>Edit here</p>
+      </div>
+      <div class="detail-item">
+        <h3>Skills:</h3>
+        <p>Edit here</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
