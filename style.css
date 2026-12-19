@@ -528,3 +528,27 @@ header h1 {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* Source Citation */
+.data-note a,
+.source-citation a {
+  color: #e4eff0;
+  text-decoration: underline;
+  font-weight: 400;
+}
+
+.data-note a:hover,
+.source-citation a:hover {
+  opacity: 0.8;
+}
+
+.source-citation {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(228, 239, 240, 0.25);
+  font-size: 0.85rem;
+  font-weight: 300;
+  color: #e4eff0;
+  opacity: 0.9;
+}
