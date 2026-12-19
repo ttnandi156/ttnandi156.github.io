@@ -13,10 +13,363 @@
 
   <header class="project-header">
     <h1>Project 3: Customer Materials Selection Guide</h1>
+    <p class="guide-intro">
+      Pick your budget, printer, and what you want to make. The guide updates automatically to show the best Formlabs materials for your project—no engineering background needed.
+    </p>
   </header>
 
   <main>
-    <p>Content coming soon.</p>
+    <!-- Interactive Filter Menu -->
+    <section class="filter-panel" aria-label="Material Filters">
+      <div class="filter-header">
+        <h2>Filter Materials</h2>
+        <button type="button" id="clear-filters" class="reset-btn">Reset All Filters</button>
+      </div>
+
+      <!-- Price Range -->
+      <div class="filter-group">
+        <div class="filter-label-row">
+          <label for="price-range"><strong>Max Price:</strong></label>
+          <span id="price-display" class="price-badge">Up to $1,100</span>
+        </div>
+        <input
+          type="range"
+          id="price-range"
+          min="29"
+          max="1100"
+          step="1"
+          value="1100"
+        >
+        <div class="range-hints">
+          <span>$29 (Budget)</span>
+          <span>$100</span>
+          <span>$250</span>
+          <span>$1,100 (Industrial SLS)</span>
+        </div>
+      </div>
+
+      <!-- Printer Multiselect -->
+      <div class="filter-group">
+        <p class="filter-title"><strong>Printer</strong> <span class="hint">(select one or more)</span></p>
+        <div id="printer-filters" class="chip-group"></div>
+      </div>
+
+      <!-- Purpose Multiselect -->
+      <div class="filter-group">
+        <p class="filter-title"><strong>What are you making?</strong> <span class="hint">(select one or more)</span></p>
+        <div id="purpose-filters" class="chip-group"></div>
+      </div>
+    </section>
+
+    <!-- Plain-English Quick Legend -->
+    <details class="jargon-helper">
+      <summary>What do the material stats mean? (Quick plain-English guide)</summary>
+      <ul>
+        <li><strong>Pull Strength (Ultimate Tensile Strength):</strong> How hard you can pull on a part before it snaps. Higher = stronger.</li>
+        <li><strong>Stretchiness (Elongation at Break):</strong> How far it can stretch or bend before breaking. Higher = more forgiving and less brittle.</li>
+        <li><strong>Stiffness (Flexural Modulus):</strong> How rigid it feels when you try to bend it. Higher = stiffer and less bendy.</li>
+        <li><strong>Bending Strength (Flexural Strength):</strong> How much bending force it can take before snapping.</li>
+      </ul>
+    </details>
+
+    <!-- Results Bar -->
+    <div class="results-bar">
+      <p id="results-count">Showing 9 materials</p>
+      <p class="data-note">
+        Data sourced from <a href="https://formlabs.com/products/materials/" target="_blank" rel="noopener noreferrer">Formlabs 3D Printing Materials</a> (accessed December 2026).
+      </p>
+    </div>
+
+    <!-- Material Cards Grid -->
+    <section id="materials-grid" class="materials-grid" aria-live="polite"></section>
+
+    <footer class="source-citation">
+      <p>
+        <strong>Source:</strong> Material names, compatibility, mechanical properties, and pricing are taken from the available products listed on the
+        <a href="https://formlabs.com/products/materials/" target="_blank" rel="noopener noreferrer">Formlabs Materials Store</a>
+        (accessed December 18, 2026). This page shows a 9-material sample from Formlabs' 72-material catalog. Prices and availability are subject to change by Formlabs.
+      </p>
+    </footer>
+    
   </main>
+
+  <script>
+    const materials = [
+      {
+        name: "Alpha Fast Resin",
+        badge: "New • SLA",
+        price: 29,
+        priceLabel: "$29",
+        printers: ["Form Studio 1"],
+        purposes: ["Rapid Prototyping", "General Purpose"],
+        summary: "Fastest everyday resin—great for quick test prints, jigs, and fixtures. Prints up to 130 mm/h with low odor.",
+        color: "Standard",
+        stats: {
+          pullStrength: "46 MPa",
+          stretch: "34%",
+          stiffness: "2,110 MPa",
+          bendStrength: "78 MPa"
+        }
+      },
+      {
+        name: "Alpha Clear Resin",
+        badge: "New • SLA",
+        price: 36,
+        priceLabel: "$36",
+        printers: ["Form Studio 1"],
+        purposes: ["Models & Props", "Rapid Prototyping", "General Purpose"],
+        summary: "See-through, smooth finish ideal for clear covers, light prototypes, and molds. Low odor and skin-contact safe after curing.",
+        color: "Transparent",
+        stats: {
+          pullStrength: "38 MPa",
+          stretch: "32%",
+          stiffness: "1,800 MPa",
+          bendStrength: "63 MPa"
+        }
+      },
+      {
+        name: "Alpha Grey Resin",
+        badge: "New • SLA",
+        price: 36,
+        priceLabel: "$36",
+        printers: ["Form Studio 1"],
+        purposes: ["Models & Props", "Rapid Prototyping", "General Purpose"],
+        summary: "Rich matte grey finish for sharp detail. Great all-around choice for concept models, fit checks, and everyday jigs.",
+        color: "Grey",
+        stats: {
+          pullStrength: "43 MPa",
+          stretch: "34%",
+          stiffness: "2,080 MPa",
+          bendStrength: "75 MPa"
+        }
+      },
+      {
+        name: "Alpha White Resin",
+        badge: "New • SLA",
+        price: 36,
+        priceLabel: "$36",
+        printers: ["Form Studio 1"],
+        purposes: ["General Purpose", "Rapid Prototyping"],
+        summary: "Clean matte white for presentation-ready parts and concept models. Low odor and stronger than typical hobby resins.",
+        color: "White",
+        stats: {
+          pullStrength: "35 MPa",
+          stretch: "26%",
+          stiffness: "1,770 MPa",
+          bendStrength: "63 MPa"
+        }
+      },
+      {
+        name: "Alpha Black Resin",
+        badge: "New • SLA",
+        price: 36,
+        priceLabel: "$36",
+        printers: ["Form Studio 1"],
+        purposes: ["Models & Props", "General Purpose"],
+        summary: "Deep matte black finish for display pieces, dark enclosures, and crisp visual prototypes.",
+        color: "Black",
+        stats: {
+          pullStrength: "42 MPa",
+          stretch: "36%",
+          stiffness: "1,830 MPa",
+          bendStrength: "65 MPa"
+        }
+      },
+      {
+        name: "Alpha Model Resin",
+        badge: "New • SLA",
+        price: 42,
+        priceLabel: "$42",
+        printers: ["Form Studio 1"],
+        purposes: ["Models & Props", "General Purpose"],
+        summary: "Captures tiny textures and crevices with a fully matte finish. Thin parts flex slightly instead of snapping—great for painting and miniatures.",
+        color: "Neutral Matte",
+        stats: {
+          pullStrength: "40 MPa",
+          stretch: "24%",
+          stiffness: "1,660 MPa",
+          bendStrength: "57 MPa"
+        }
+      },
+      {
+        name: "Tough 1500 Resin V2 (Form Studio 1)",
+        badge: "New • SLA",
+        price: 79,
+        priceLabel: "$79",
+        printers: ["Form Studio 1"],
+        purposes: ["Manufacturing Aids", "End-Use Parts", "Rapid Prototyping", "Impact Resistant"],
+        summary: "Bends and bounces back instead of shattering (similar to polypropylene plastic). Great for snap-fits, screw bosses, and durable enclosures.",
+        color: "Grey",
+        stats: {
+          pullStrength: "34 MPa",
+          stretch: "155%",
+          stiffness: "1,370 MPa",
+          bendStrength: "41 MPa"
+        }
+      },
+      {
+        name: "Flexible 80A Resin V2 (Form 4)",
+        badge: "SLA • Rubber-Like",
+        price: 199,
+        priceLabel: "From $199",
+        printers: ["Form 4", "Form 4B", "Form 4L", "Form 4BL", "Form Studio 1"],
+        purposes: ["Flexible / Rubber-Like", "Rapid Prototyping", "End-Use Parts"],
+        summary: "Feels like firm rubber or TPU. Snaps back after repeated bending and squeezing—ideal for grips, soft padding, and seals.",
+        color: "Matte Black",
+        stats: {
+          pullStrength: "10 MPa",
+          stretch: "230%",
+          stiffness: "Not rigid (flexible)",
+          bendStrength: "Not rigid (flexible)"
+        }
+      },
+      {
+        name: "Nylon 11 Pro Powder",
+        badge: "New • SLS Powder",
+        price: 1100,
+        priceLabel: "$1,100",
+        printers: ["Fuse 1+ 30W"],
+        purposes: ["Manufacturing Aids", "Rapid Tooling", "End-Use Parts", "Rapid Prototyping", "General Purpose", "Impact Resistant"],
+        summary: "Industrial-strength nylon powder built for tough, finished parts that survive heavy use, impacts, and heat.",
+        color: "Grey",
+        stats: {
+          pullStrength: "46 MPa (X/Y), 45 MPa (Z)",
+          stretch: "49% (X/Y), 26% (Z)",
+          stiffness: "1,120 MPa (X/Y), 1,200 MPa (Z)",
+          bendStrength: "50 MPa"
+        }
+      }
+    ];
+
+    // Build unique sorted lists for multiselect chips
+    const allPrinters = [...new Set(materials.flatMap(m => m.printers))];
+    const allPurposes = [...new Set(materials.flatMap(m => m.purposes))].sort();
+
+    const selectedPrinters = new Set();
+    const selectedPurposes = new Set();
+
+    const priceSlider = document.getElementById("price-range");
+    const priceDisplay = document.getElementById("price-display");
+    const printerContainer = document.getElementById("printer-filters");
+    const purposeContainer = document.getElementById("purpose-filters");
+    const materialsGrid = document.getElementById("materials-grid");
+    const resultsCount = document.getElementById("results-count");
+    const clearBtn = document.getElementById("clear-filters");
+
+    function createChips(items, container, selectedSet) {
+      items.forEach(item => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "filter-chip";
+        btn.textContent = item;
+        btn.setAttribute("aria-pressed", "false");
+        btn.addEventListener("click", () => {
+          if (selectedSet.has(item)) {
+            selectedSet.delete(item);
+            btn.classList.remove("active");
+            btn.setAttribute("aria-pressed", "false");
+          } else {
+            selectedSet.add(item);
+            btn.classList.add("active");
+            btn.setAttribute("aria-pressed", "true");
+          }
+          renderMaterials();
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    function renderMaterials() {
+      const maxPrice = Number(priceSlider.value);
+      priceDisplay.textContent = `Up to $${maxPrice.toLocaleString()}`;
+
+      const filtered = materials.filter(mat => {
+        const matchesPrice = mat.price <= maxPrice;
+        const matchesPrinter =
+          selectedPrinters.size === 0 ||
+          mat.printers.some(p => selectedPrinters.has(p));
+        const matchesPurpose =
+          selectedPurposes.size === 0 ||
+          mat.purposes.some(u => selectedPurposes.has(u));
+        return matchesPrice && matchesPrinter && matchesPurpose;
+      });
+
+      resultsCount.textContent =
+        filtered.length === 1
+          ? "Showing 1 material"
+          : `Showing ${filtered.length} materials`;
+
+      if (filtered.length === 0) {
+        materialsGrid.innerHTML = `
+          <div class="empty-state">
+            <h3>No materials match all selected filters.</h3>
+            <p>Try raising the max price or unselecting a printer or purpose to see more options.</p>
+          </div>
+        `;
+        return;
+      }
+
+      materialsGrid.innerHTML = filtered
+        .map(
+          mat => `
+          <article class="material-card">
+            <div class="material-card-top">
+              <span class="mat-badge">${mat.badge}</span>
+              <span class="mat-price">${mat.priceLabel}</span>
+            </div>
+            <h3>${mat.name}</h3>
+            <p class="mat-summary">${mat.summary}</p>
+
+            <div class="mat-tags">
+              <span class="tag-label">Best for:</span>
+              ${mat.purposes.map(p => `<span class="mini-tag">${p}</span>`).join("")}
+            </div>
+
+            <div class="mat-tags">
+              <span class="tag-label">Printers:</span>
+              ${mat.printers.map(p => `<span class="mini-tag printer-tag">${p}</span>`).join("")}
+            </div>
+
+            <dl class="mat-stats">
+              <div>
+                <dt>Pull Strength</dt>
+                <dd>${mat.stats.pullStrength}</dd>
+              </div>
+              <div>
+                <dt>Stretchiness</dt>
+                <dd>${mat.stats.stretch}</dd>
+              </div>
+              <div>
+                <dt>Stiffness</dt>
+                <dd>${mat.stats.stiffness}</dd>
+              </div>
+              <div>
+                <dt>Bending Strength</dt>
+                <dd>${mat.stats.bendStrength}</dd>
+              </div>
+            </dl>
+          </article>
+        `
+        )
+        .join("");
+    }
+
+    priceSlider.addEventListener("input", renderMaterials);
+
+    clearBtn.addEventListener("click", () => {
+      priceSlider.value = 1100;
+      selectedPrinters.clear();
+      selectedPurposes.clear();
+      document.querySelectorAll(".filter-chip").forEach(chip => {
+        chip.classList.remove("active");
+        chip.setAttribute("aria-pressed", "false");
+      });
+      renderMaterials();
+    });
+
+    createChips(allPrinters, printerContainer, selectedPrinters);
+    createChips(allPurposes, purposeContainer, selectedPurposes);
+    renderMaterials();
+  </script>
 </body>
 </html>
