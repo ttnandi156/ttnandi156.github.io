@@ -220,3 +220,31 @@ header h1 {
     grid-template-columns: 1fr;
   }
 }
+
+/* Project 4: Story Layout */
+.story-intro {
+  margin-bottom: 2rem;
+}
+
+.story-intro p {
+  font-size: 1.05rem;
+}
+
+.story-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+}
+
+.story-row {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+@media (max-width: 768px) {
+  .story-row {
+    grid-template-columns: 1fr;
+  }
+}
